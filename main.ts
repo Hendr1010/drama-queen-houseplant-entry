@@ -24,6 +24,9 @@ if (Buffer.byteLength(LINE, "utf8") > 140) {
 if (LINE.includes("\n")) {
   throw new Error("line must be a single line");
 }
+if (LINE !== LINE.trim()) {
+  throw new Error("line must not start or end with whitespace");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
